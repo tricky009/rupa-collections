@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  /* Luxury Indian Boutique Color Palette */
+  --color-blush-50: #fdf7f8;
+  --color-blush-100: #faecee;
+  --color-blush: #f3d5da;
+  --color-blush-deep: #d9a1ab;
+  --color-rose-dust: #b87380;
+
+  --color-ivory: #fcf8f4;
+  --color-ivory-warm: #f6ede4;
+  --color-beige: #ede1d3;
+
+  --color-champagne: #c5a059;
+  --color-champagne-light: #e2cb9b;
+  --color-champagne-dark: #9c7a38;
+
+  --color-cocoa: #3b251e;
+  --color-cocoa-muted: #5f453c;
+  --color-cocoa-soft: #856a61;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-cocoa);
+    background-color: var(--color-ivory);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Subtle luxury animations & decorative utilities */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 4s ease-in-out infinite;
+}
+
+/* Delicate zari-inspired pattern overlay for boutique backgrounds */
+.bg-zari-pattern {
+  background-image: radial-gradient(rgba(197, 160, 89, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-silk-gradient {
+  background: linear-gradient(135deg, #fcf8f4 0%, #f8ecee 50%, #f3e5d7 100%);
+}
+
+/* Hide horizontal scrollbar for category pill bars on small mobile screens */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
